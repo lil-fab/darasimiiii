@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Dara 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1c1410; --brown:#4a2f1a; --gold:#e9b949; --gold2:#f6d98a; --cream:#fff8ea; --paper:#fbf1da; --red:#b5372f; --tx:#3a2a1c; --clip:#c9a35a; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+body { background:var(--cream); font-family:'Lato',sans-serif; color:var(--tx); overflow-x:hidden; text-align:center; }
+section { position:relative; z-index:1; }
+#petals { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.petal { position:absolute; top:-50px; animation:fall linear infinite; will-change:transform; user-select:none; }
+@keyframes fall { 0% { transform:translateY(0) rotate(0deg); opacity:.8; } 50% { transform:translateY(55vh) rotate(360deg) translateX(18px); opacity:.5; } 100% { transform:translateY(115vh) rotate(720deg) translateX(-10px); opacity:0; } }
+.rv { opacity:0; translate:0 24px; transition:opacity .9s ease, translate .9s ease; }
+.rv.visible { opacity:1; translate:0 0; }
+
+/* HERO */
+.hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem 1.5rem 5rem; color:var(--cream);
+  background:radial-gradient(ellipse at 50% 30%, rgba(233,185,73,.28), transparent 60%), radial-gradient(ellipse at 20% 90%, rgba(181,55,47,.22), transparent 55%), var(--ink); }
+.hero-photo { width:min(190px,52vw); aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 25%; border:3px solid var(--gold); box-shadow:0 0 0 8px rgba(233,185,73,.18), 0 0 60px rgba(233,185,73,.3); margin-bottom:1.4rem; opacity:0; animation:riseIn 1s ease .1s forwards; }
+.hero-tag { font-weight:300; font-style:italic; font-size:.82rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold2); opacity:0; animation:riseIn .9s ease .3s forwards; margin-bottom:.8rem; }
+.hero-hb { font-family:'Sacramento',cursive; font-size:clamp(3.8rem,20vw,7rem); line-height:.9; opacity:0; animation:riseIn 1s ease .5s forwards; }
+.hero-hb span { display:block; background:linear-gradient(130deg,var(--gold) 0%,#fff3c4 50%,var(--gold) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; background-size:200%; animation:shimmer 4s linear 1.5s infinite; }
+@keyframes shimmer { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+.hero-name { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(2rem,11vw,3.8rem); color:var(--gold2); opacity:0; animation:riseIn 1s ease .75s forwards; margin-top:.4rem; }
+.hero-mid { font-size:.78rem; letter-spacing:4px; text-transform:uppercase; color:#d9c7a3; margin-top:.6rem; opacity:0; animation:riseIn .8s ease .95s forwards; }
+.hero-sub { font-weight:300; font-size:clamp(.88rem,3.8vw,1rem); line-height:1.85; max-width:330px; margin-top:1.4rem; color:#efe3c8; opacity:0; animation:riseIn .8s ease 1.3s forwards; }
+.scroll-nudge { position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%); font-family:'Sacramento',cursive; font-size:1.15rem; color:var(--gold); white-space:nowrap; opacity:0; animation:riseIn .6s ease 2.2s forwards, bob 2.2s ease 2.8s infinite; }
+@keyframes bob { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(7px); } }
+@keyframes riseIn { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+/* CHAPTERS */
+.chap { padding:4.5rem 1.25rem 3rem; background:var(--cream); }
+.chap:nth-of-type(even) { background:var(--paper); }
+.c-tag { font-size:.72rem; letter-spacing:4px; text-transform:uppercase; color:var(--red); margin-bottom:.4rem; }
+.c-title { font-family:'Sacramento',cursive; font-size:clamp(2.4rem,11vw,3.6rem); color:var(--brown); margin-bottom:1.2rem; line-height:1.1; }
+.c-text { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.9; max-width:400px; margin:0 auto 1rem; }
+.c-text + .photo-feed, .chat + .c-text { margin-top:2rem; }
+.photo-feed { display:flex; flex-direction:column; align-items:center; gap:2rem; max-width:380px; margin:2rem auto 0; }
+.photo-row { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; width:100%; }
+.polaroid { background:#fff; padding:8px 8px 36px; box-shadow:2px 4px 14px rgba(28,20,16,.2); transform:rotate(var(--r,0deg)); opacity:0; translate:0 28px; transition:opacity .55s ease, translate .55s ease, transform .3s ease; cursor:pointer; }
+.polaroid.visible { opacity:1; translate:0 0; }
+.polaroid:active { transform:rotate(0deg) scale(1.05); z-index:10; }
+.polaroid.wide { max-width:230px; }
+.polaroid img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:50% 25%; display:block; background:#eadcc0; }
+.pol-cap { font-family:'Sacramento',cursive; font-size:1rem; color:var(--brown); margin-top:6px; line-height:1.2; }
+
+/* CHAT REPLAY */
+.chat { max-width:340px; margin:1.6rem auto 0; display:flex; flex-direction:column; gap:.5rem; text-align:left; background:rgba(255,255,255,.55); border:1px solid #ead8b0; border-radius:14px; padding:1rem .8rem; }
+.b { max-width:82%; padding:.55rem .85rem; border-radius:16px; font-size:.88rem; line-height:1.5; opacity:0; translate:0 14px; transition:opacity .5s ease, translate .5s ease; }
+.b.visible { opacity:1; translate:0 0; }
+.b.d { align-self:flex-start; background:#fff; border:1px solid #ead8b0; border-bottom-left-radius:4px; }
+.b.a { align-self:flex-end; background:var(--gold); color:var(--ink); border-bottom-right-radius:4px; }
+.b small { display:block; font-size:.62rem; letter-spacing:1px; text-transform:uppercase; opacity:.6; margin-bottom:1px; }
+
+/* VIDEOS */
+.vgrid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; max-width:400px; margin:2rem auto 0; }
+.vcard { cursor:pointer; opacity:0; translate:0 24px; transition:opacity .6s ease, translate .6s ease; }
+.vcard.visible { opacity:1; translate:0 0; }
+.vthumb { position:relative; aspect-ratio:3/4; background:#000; border-radius:3px; overflow:hidden; box-shadow:2px 4px 14px rgba(28,20,16,.25); }
+.vthumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.vthumb::after { content:'▶'; position:absolute; inset:0; margin:auto; width:46px; height:46px; line-height:46px; border-radius:50%; background:rgba(28,20,16,.6); color:var(--gold2); font-size:1rem; text-indent:3px; }
+.vcap { font-family:'Sacramento',cursive; font-size:1rem; color:var(--brown); margin-top:6px; }
+
+/* LETTER */
+.letter-section { padding:4.5rem 1.25rem; background:radial-gradient(ellipse at 70% 20%, rgba(233,185,73,.16), transparent 55%), var(--cream); }
+.letter-card { max-width:420px; margin:0 auto; background:#fff; padding:3rem 1.6rem 2.8rem; box-shadow:4px 6px 32px rgba(28,20,16,.13); border-radius:2px; position:relative; }
+.letter-card::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--red),var(--gold),var(--gold2)); }
+.l-date { font-size:.78rem; font-weight:300; letter-spacing:2.5px; text-transform:uppercase; color:#9a8a6a; margin-bottom:1.6rem; }
+.l-salut { font-family:'Sacramento',cursive; font-size:2.3rem; color:var(--red); margin-bottom:1.3rem; }
+.l-body { font-family:'Playfair Display',serif; font-size:.96rem; line-height:1.95; text-align:left; color:var(--ink); }
+.l-body p { margin-bottom:1.2rem; }
+.l-sign { font-family:'Sacramento',cursive; font-size:2rem; color:var(--brown); text-align:right; margin-top:1.5rem; }
+.l-heart { display:block; font-size:1.4rem; margin-top:1.2rem; animation:beat 1.6s ease infinite; }
+@keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.3); } }
+
+/* WISHES */
+.wishes-section { background:var(--ink); padding:4.5rem 1.25rem 5rem; overflow:hidden; }
+.wishes-section::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 20% 80%, rgba(233,185,73,.16), transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(181,55,47,.16), transparent 50%); }
+.wishes-section .c-title { color:var(--gold2); position:relative; }
+.wish-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; max-width:420px; margin:0 auto; position:relative; z-index:1; }
+.wish-pill { background:rgba(255,255,255,.06); border:1px solid rgba(233,185,73,.35); color:var(--cream); padding:.6rem 1.1rem; border-radius:50px; font-family:'Playfair Display',serif; font-style:italic; font-size:.88rem; opacity:0; translate:0 20px; transition:opacity .5s ease, translate .5s ease; }
+.wish-pill.visible { opacity:1; translate:0 0; }
+
+/* FINALE */
+.finale { background:var(--cream); padding:6rem 1.5rem 4rem; }
+.fin-big { font-family:'Sacramento',cursive; font-size:clamp(3rem,17vw,6rem); line-height:1.05; background:linear-gradient(130deg,var(--red) 0%,var(--gold) 55%,var(--brown) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.fin-sub { font-size:.78rem; font-weight:300; letter-spacing:3px; text-transform:uppercase; color:var(--brown); margin:1rem 0 2rem; }
+.fin-hearts { font-size:2.4rem; display:block; margin-bottom:2.5rem; animation:beat 1.6s ease infinite; }
+.fin-badge { display:inline-block; border:1.5px solid var(--gold); padding:.7rem 2rem; font-family:'Playfair Display',serif; font-style:italic; color:var(--brown); font-size:.9rem; }
+.site-foot { background:var(--cream); padding:1.5rem 1.5rem 2.5rem; font-size:.78rem; font-weight:300; color:var(--brown); }
+
+/* LIGHTBOX */
+#lb { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.93); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+#lb.open { opacity:1; pointer-events:all; }
+#lb-inner img, #lb-inner video { max-width:100%; max-height:85svh; object-fit:contain; border:5px solid #fff; }
+#lb-x { position:absolute; top:1rem; right:1.2rem; color:#fff; font-size:2.4rem; cursor:pointer; line-height:1; font-family:sans-serif; font-weight:300; }
+
+@media (min-width:640px) { .photo-feed { max-width:680px; } .photo-row { grid-template-columns:repeat(3,1fr); } .vgrid { grid-template-columns:repeat(3,1fr); max-width:640px; } .letter-card { padding:3.5rem 3rem 3rem; } }
+@media (prefers-reduced-motion:reduce) { .petal, .l-heart, .fin-hearts, .scroll-nudge { animation:none; } }
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<section class="hero">
+  <img class="hero-photo" id="hero-photo" alt="Dara">
+  <p class="hero-tag">✦ 8 · December ✦</p>
+  <h1 class="hero-hb">Happy<br><span>Birthday</span></h1>
+  <p class="hero-name">Oluwadarasimi</p>
+  <p class="hero-mid">Dara · a story in chapters</p>
+  <p class="hero-sub">This one is your story. Turn the pages slowly; I put a little of us in every chapter.</p>
+  <p class="scroll-nudge">↓ turn the page</p>
+</section>
+
+<div id="chapters"></div>
+
+<section class="letter-section">
+  <p class="c-tag rv">Epilogue</p>
+  <h2 class="c-title rv">A letter for you</h2>
+  <div class="letter-card">
+    <p class="l-date">8 December</p>
+    <p class="l-salut">Dear Oluwadarasimi,</p>  
+ <div class="l-body">
+    <p class="rv">Daraaaaa…❤️</p>
+
+    <p class="rv">Happy 19th Birthday, my love!❤️</p>
+
+    <p class="rv">First things first. You told me, "I dey wait make you forget my own date, blood go flow." 😂 So here I am, alive and well, wishing you a happy birthday. I hope this is sufficient evidence that I take your threats seriously. Please, no bloodshed today.</p>
+
+    <p class="rv">Hmmmn… where do I even begin?</p>
+
+    <p class="rv">Perhaps from the day of our first encounter, when I said "You can't even say, thank you?" before you could even say thank you. 😂 I still find that incident funny. Little did I know that the girl who probably thought I was being unnecessarily dramatic would become someone I'd look forward to talking to.</p>
+
+    <p class="rv">I remember when we started getting to know each other properly. You were always busy; your replies were usually one sentence, sometimes just one word, and I genuinely thought to myself, "This girl doesn't know how to chat." 😂 I even admitted that I just wanted to be noticed. And you, being you, explained that only people who were somewhat special to you got the privilege of your full attention. Not that I was special, apparently. 🙂</p>
+
+    <p class="rv">Fast-forward to today, and we've gone from those short exchanges to conversations and calls that make me wonder where the time went. We even had that one call that lasted 1 hour, 9 minutes and 26 seconds. Yes, I checked. Don't ask why. </p>
+
+    <p class="rv">Then there's your obsession with calling me "sir."</p>
+
+    <p class="rv">"Cause I want to 🙂."</p>
+
+    <p class="rv">Dara, you were so committed to that particular assignment. I threatened to bite you, and you still wouldn't stop. 😂 I'm beginning to think you enjoy testing my patience. I'm still holding that bite, by the way.</p>
+
+    <p class="rv">And the pranks! Chaiii. THE PRANKS!</p>
+
+    <p class="rv">First, you introduced a situationship into the conversation, and I was already mentally preparing to investigate the man who had supposedly ghosted you. I was ready to ask questions and establish the facts. Meanwhile, you were somewhere enjoying the show. 😭</p>
+
+    <p class="rv">But the pregnancy test prank? Dara, that one deserves its own documentary.</p>
+
+    <p class="rv">I remember opening up to you, only for you to suddenly tell me you had taken a test. My first response was, "What test?" Then, "Pregnancy?" 😂 Before I could properly process what was happening, my mind had travelled several kilometres ahead of me. I was asking you to talk to me, trying to understand what had happened, and you were just there, enjoying yourself.</p>
+
+    <p class="rv">And when I eventually realised what was going on, I had to gather the little dignity I had left and tell you, "Pretty prank, by the way." 😭</p>
+
+    <p class="rv">You nearly finished me that day, but somehow, you're still here, being my favourite source of occasional confusion.</p>
+
+    <p class="rv">Beyond all these funny moments, however, there is something I genuinely appreciate about you.</p>
+
+    <p class="rv">You once told me that you act like a baby on the inside, even though people might not necessarily see that side of you. I remember telling you I was still going to find that side. Well, I think I've discovered a little of it, and I must say, it's quite interesting. 😂</p>
+
+    <p class="rv">But I've also come to appreciate the other sides of you: the hardworking young lady, the intellectual, the entrepreneur, the musician, the thoughtful friend, and the person who somehow manages to carry several responsibilities while still finding time to check on other people.</p>
+
+    <p class="rv">I admire your commitment to the things you do. Whether it's your academics, your clients, Luxestrand, or your music, I see someone who wants to make something meaningful out of her abilities. I hope you never lose that drive. I hope you continue to discover just how much you are capable of becoming.</p>
+
+    <p class="rv">And yes, I notice your smile. It was one of the first things I noticed about you, and I'm not going to pretend it isn't beautiful. But beyond the smile, I have come to appreciate your heart.</p>
+
+    <p class="rv">I remember you telling me to take care of myself. I remember your concern when you hadn't seen my green light in a while. I remember the little check-ins, the thoughtful questions, and those moments when you made it clear that you cared.</p>
+
+    <p class="rv">They might seem like ordinary things, but they aren't insignificant to me.</p>
+
+    <p class="rv">I also remember the day you asked me a question: "Can I trust you, Ajibola?"</p>
+
+    <p class="rv">I haven't forgotten it.</p>
+
+    <p class="rv">And if you asked me that question today, my answer would still be yes. Not because I think I'm incapable of making mistakes, but because I genuinely want to be someone whose intentions, words and actions you can trust. Someone you can be honest with, someone who listens, and someone who makes room for you to be yourself without having to rehearse every word.</p>
+
+    <p class="rv">I'm still learning, still growing, and still working towards being that person. But I want you to know that I don't take your trust or the opportunity to know you for granted.</p>
+
+    <p class="rv">Dara, I love you. I said it before, and I haven't said it carelessly. I love getting to know you, I love your little playful side, and I love the way you can switch from being all composed to suddenly being the most unserious person in the room. 😂</p>
+
+    <p class="rv">I love hearing you speak Yoruba too. In fact, I'm still looking forward to the day the Keke men stress you enough for us to witness the full extent of your Yoruba vocabulary. I know you think I'm making that up, but I'm not. 😭</p>
+
+    <p class="rv">And please, don't think I've forgotten your academic journey. From the days of preparing for exams to the moments when you doubted yourself, I've always wanted you to see that one difficult experience does not define your ability or your future. I hope you keep believing in yourself, even on the days when things don't go exactly as planned.</p>
+
+    <p class="rv">As you step into 19, my prayer is that God will guide your steps and establish the works of your hands. May He bless you with wisdom, knowledge and understanding, and may you continually grow in grace, strength and favour.</p>
+
+    <p class="rv">May Luxestrand become far greater than you imagined. May your gifts find expression in places you haven't even dreamed of yet. May your music open beautiful doors, and may your academic journey be filled with progress and remarkable testimonies.</p>
+
+    <p class="rv">I pray that you experience genuine happiness, good health, meaningful friendships, beautiful opportunities and the kind of peace that doesn't depend on everything going perfectly.</p>
+
+    <p class="rv">And beyond all your achievements, I pray that you never lose yourself in the process of becoming everything you desire to be. Remember to rest. Remember to eat. Remember that you don't always have to figure everything out at once. The world will not collapse because Dara decided to sleep for an extra hour. 😂</p>
+
+    <p class="rv">I hope this new year brings you closer to the woman God has designed you to become. I hope you find more reasons to smile, more opportunities to explore your gifts, and more moments that remind you how beautiful life can be.</p>
+
+    <p class="rv">Thank you for the laughter, the conversations, the random check-ins, the Yoruba moments, the mischief and the memories we've made so far. I'm genuinely glad our paths crossed, and I'm grateful that I got to know the person behind those initially mysterious one-word replies.</p>
+
+    <p class="rv"><strong>Happy Birthday once again, Emmanuel Oluwadarasimi Olamide. ❤️</strong></p>
+
+    <p class="rv">Keep growing. Keep shining. Keep being curious, hardworking, playful, occasionally stubborn and wonderfully interesting.</p>
+
+    <p class="rv">And please, don't let this new age get into your head. You're still my small Dara. 😂❤️</p>
+
+    <p class="rv">With love,</p>
+</div>
+    <p class="l-sign">— Ajibola</p>
+    <span class="l-heart">💛</span>
+  </div>
+</section>
+
+<section class="wishes-section">
+  <h2 class="c-title rv">My prayers for you</h2>
+  <div class="wish-grid" id="wishes"></div>
+</section>
+
+<section class="finale">
+  <p class="fin-big rv">Happy Birthday,<br>Dara.</p>
+  <p class="fin-sub rv">Darasimi · 8 December</p>
+  <span class="fin-hearts">💛✨💛</span>
+  <div class="fin-badge rv">from Ajibola, with all my love</div>
+</section>
+<footer class="site-foot"><p>Made with 💛 for Dara</p></footer>
+
+<div id="lb" onclick="lbClose()">
+  <span id="lb-x" onclick="lbClose()">×</span>
+  <div id="lb-inner" onclick="event.stopPropagation()"></div>
+</div>
+
+<script>
+/* ═══ EDIT HERE ═══  photos live in photos/ , videos in videos/ */
+const CFG = {
+  hero: 'IMG-20261207-WA0108.jpg',
+  chapters: [
+    { tag:'Prologue', title:'Little Dara', text:[
+        'Before the gate, the committee and the late replies, there was a little girl.',
+        'Last born. Baby of the house. She warned me she still acts like a baby on the inside, and I said I\'m still going in 😂' ],
+      photos:[['Dara001.jpg','Where the story starts 🌱'],['Dara002.jpg','Already posing 😄'],['Dara009.jpg','Cool before cool was a thing 😎'],['Dara006.jpg','Christmas queen 🎄'],['Dara003.jpg','Cake first 🎂'],['Dara007.jpg','Quiet beauty 💛']] },
+    { tag:'Chapter One', title:'Transport Committee', text:[
+        'Orange vest on, running around like the whole thing depended on her. Our Transport Committee queen 🧡',
+        'And somewhere in this set is the only picture I have with her ' ],
+      photos:[['IMG-20260902-WA0033.jpg','On duty 🧡'],['IMG-20260902-WA0035.jpg','Hands up for Transport 🙌'],['IMG-20260902-WA0037.jpg','Us 👫'],['IMG-20260903-WA0034.jpg','Hard at work, still smiling 😄']] },
+    { tag:'Chapter Two', title:'You cannot say, thank you?', text:[
+        'The day I said "You cannot say, thank you?" before you could even say thank you 🙈 I wanted you to notice me, and you were busy.Even with your one-word replies, late replies. I told myself, this girl doesn\'t know how to chat.',
+        'Now we\'ve done 1 hour 9 minutes 26 seconds on one call, and yes, I checked ☺',
+        'And the "sir" you kept calling me for no reason. "Cause I want to 🙂" I\'m still holding that bite for you 😂' ],
+      photos:[['IMG-20261207-WA0091.jpg','Mid-busy, still glowing ✨'],['IMG-20261207-WA0094.jpg','Hello, Dara 😄'],['IMG-20260906-WA0028.jpg','That smile 😊']] },
+    { tag:'Chapter Three', title:'Philosophy by day, music by heart', text:[
+        'Philosophy is what she studies. Music is what she offers.',
+        'A test in the morning, rehearsal in the evening, I\'ve heard about every one. Wise girl, music girl 🎶' ],
+      photos:[['IMG-20260712-WA0026.jpg','Performance day 🎶']] },
+    { tag:'Chapter Four', title:'Luxestrand', text:[
+        'Three clients in one day, and she still says she can\'t rest. Luxestrand, I see you ✂️',
+        'I\'m praying for this brand. Far, far, far.' ],
+      photos:[['IMG-20261207-WA0073.jpg','The queen of Luxestrand 👑']] },
+    
+
+{
+  tag: 'Chapter Five',
+  title: 'The Pranks',
+  type: 'chat',
+  text: [
+    `Dara, I still have questions about your sense of humour because WHAT were those pranks? 😭`,
+    `First, you came up with the whole "situationship" story. I was there asking if a man born of a woman had really ghosted you, practically preparing to investigate the poor man, meanwhile you were just enjoying yourself 😂`,
+    `But the pregnancy test prank? That one was something else. And the timing too! Just when I thought we were having a serious conversation...`
+  ],
+  chat: [
+    ['d', 'Ajibola, I am cooked 😭'],
+    ['a', 'What test? Pregnancy?'],
+    ['d', 'It was not intentional Ajibola 😭😭😭'],
+    ['a', 'Talk to me, Darasimi..'],
+    ['d', 'It is showing two lines'],
+    ['a', 'Heyyy, I need you calm okay?'],
+    ['a', 'Send me a vn saying anything, I need to read your heart beat thru your voice...'],
+    ['d', `I don't know what to say`],
+    ['a', 'Pretty prank by the way'],
+    ['d', 'Ajibola, go and sleep']
+  ],
+  after: [
+    `DARA. TWO LINES. 😭😭`,
+    `I was genuinely trying to stay calm and understand what was happening. I even asked for a voice note because I wanted to hear you and know you were okay. Meanwhile, you were somewhere enjoying the prank. And after all that, your advice was for me to go and sleep. 😂`,
+    `I don't think you understand how much you stressed me that day. But somehow, even after all your mischief, I still love you. ❤️`
+  ]
+},
+
+{
+  tag: 'Chapter Six',
+  title: 'Today',
+  text: [
+
+        'And now, the girl in yellow, the girl in white. I asked for 30 pictures, past, present and future, and you sent them. Thank you. Look at you 😍' ],
+      photos:[['IMG-20261207-WA0095.jpg','Shy and she knows it 🙈'],['IMG-20261207-WA0098.jpg','Walking in grace ✨'],['IMG-20261207-WA0099.jpg','Golden 💛'],['IMG-20261207-WA0081.jpg','Sweet 🍰'],['IMG-20261207-WA0210.jpg','Golden hour, any hour 💛'],['IMG-20261207-WA0209.jpg','Soft power 🌙'],['IMG-20261207-WA0204.jpg','Photoshoot mood 📸'],['IMG-20261207-WA0201.jpg','Black and white, still full of colour 🖤']] },
+    { tag:'Moving pictures', title:'For the days a photo isn\'t enough', type:'videos', text:['Tap any of these to play.'],
+      videos:[['v4','That smile, in motion 😊'],['v1','Sunglasses on 😎'],['v5','Braids and a look 😌'],['v7','Curls and sparkle 🌟'],['v6','Glasses and grace ✨'],['v2','Sun on her face ☀️'],['v3','Golden hour ✨']] }
+  ],
+  wishes: [
+    'Luxestrand growing bigger than you ever imagined ✂️',
+    'Every head you braid bringing ten more clients 💇',
+    'Your music finding every stage it deserves 🎶',
+    'Philosophy being kind to you, and your wisdom staying sharp 🦉',
+    'Success in every exam 📚',
+    'Every door you knock on opening in His time 🚪',
+    'Good health and strength that never fails 🙏',
+    'Peace that does not leave 🕊️',
+    'Joy that finds you first ✨',
+    'To be loved properly 💛'
+  ]
+};
+
+/* ── BUILD ── */
+const PR = [-3,3.5,-1.5,2,-4,2,-2,4,-2.5,3,-3,1.5];
+let k = 0;
+const pol = (f, c, wide) => `<div class="polaroid${wide?' wide':''}" style="--r:${PR[k++%PR.length]}deg" onclick="lb(this)"><img src="${encodeURI('photos/'+f)}" alt="Dara" loading="lazy"><p class="pol-cap">${c}</p></div>`;
+function feed(list) {
+  let i = 0, h = '';
+  while (i < list.length) {
+    h += `<div class="photo-row">${pol(...list[i++])}${list[i] ? pol(...list[i++]) : ''}</div>`;
+    if (list[i]) h += pol(...list[i++], true);
+  }
+  return h;
+}
+const paras = a => (a || []).map(t => `<p class="c-text rv">${t}</p>`).join('');
+document.getElementById('chapters').innerHTML = CFG.chapters.map(c => {
+  let h = `<section class="chap"><p class="c-tag rv">${c.tag}</p><h2 class="c-title rv">${c.title}</h2>${paras(c.text)}`;
+  if (c.type === 'chat') h += `<div class="chat">${c.chat.map(m => `<div class="b ${m[0]}"><small>${m[0]==='a'?'Ajibola':'Dara'}</small>${m[1]}</div>`).join('')}</div>${paras(c.after)}`;
+  else if (c.type === 'videos') h += `<div class="vgrid">${c.videos.map(v => `<div class="vcard" onclick="lbv('${v[0]}')"><div class="vthumb"><img src="videos/p${v[0].slice(1)}.jpg" alt="" loading="lazy"></div><p class="vcap">${v[1]}</p></div>`).join('')}</div>`;
+  else if (c.photos) h += `<div class="photo-feed">${feed(c.photos)}</div>`;
+  return h + '</section>';
+}).join('');
+document.getElementById('wishes').innerHTML = CFG.wishes.map(w => `<span class="wish-pill">${w}</span>`).join('');
+document.getElementById('hero-photo').src = encodeURI('photos/' + CFG.hero);
+
+/* ── PETALS ── */
+const SYM = ['✨','💛','🎶','🌟','🦋','🌼'];
+const pc = document.getElementById('petals');
+for (let j = 0; j < 20; j++) {
+  const s = document.createElement('span');
+  s.className = 'petal'; s.textContent = SYM[j % SYM.length];
+  s.style.cssText = `left:${Math.random()*100}vw;font-size:${.7+Math.random()*.9}rem;opacity:${.25+Math.random()*.45};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;`;
+  pc.appendChild(s);
+}
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  setTimeout(() => e.target.classList.add('visible'), +(e.target.dataset.delay || 0));
+  io.unobserve(e.target);
+}), { threshold:.12, rootMargin:'0px 0px -30px 0px' });
+[['.polaroid',55],['.vcard',80],['.b',420],['.wish-pill',70],['.rv',0]].forEach(([sel,d]) =>
+  document.querySelectorAll(sel).forEach((el,j) => { el.dataset.delay = sel === '.b' ? (j % 10) * d : (sel === '.rv' ? 0 : (j % 8) * d); io.observe(el); }));
+
+/* ── LIGHTBOX ── */
+function open_(node) { const i = document.getElementById('lb-inner'); i.innerHTML = ''; i.appendChild(node); document.getElementById('lb').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function lb(card) { const img = card.querySelector('img'); if (img) open_(img.cloneNode()); }
+function lbv(id) { const v = document.createElement('video'); v.src = `videos/${id}.mp4`; v.controls = true; v.autoplay = true; v.playsInline = true; open_(v); }
+function lbClose() { document.getElementById('lb').classList.remove('open'); document.getElementById('lb-inner').innerHTML = ''; document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lbClose(); });
+</script>
+</body>
+</html>
